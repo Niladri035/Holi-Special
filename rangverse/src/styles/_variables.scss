@@ -1,0 +1,72 @@
+// =============================================
+// RangVerse – SCSS Variables (with $s10)
+// =============================================
+
+// Holi Color Palette
+$pink:   #ff2e93;
+$blue:   #00bfff;
+$yellow: #ffd60a;
+$green:  #06d6a0;
+$purple: #b14cf7;
+$orange: #ff6b35;
+
+$holi-colors: ($pink, $blue, $yellow, $green, $purple, $orange);
+
+// Day Mode (Light Pastel)
+$day-bg:        #fff8f0;
+$day-bg-2:      #ffeef7;
+$day-text:      #1a1a2e;
+$day-card-bg:   rgba(255, 255, 255, 0.5);
+$day-shadow:    rgba(255, 46, 147, 0.18);
+
+// Night Mode (Neon Dark)
+$night-bg:      #0a0014;
+$night-bg-2:    #0d001f;
+$night-text:    #f0e6ff;
+$night-card-bg: rgba(20, 0, 40, 0.55);
+$night-shadow:  rgba(177, 76, 247, 0.25);
+
+// Typography
+$font-primary:   'Outfit', sans-serif;
+$font-display:   'Bebas Neue', cursive;
+
+// Breakpoints
+$mobile:  480px;
+$tablet:  768px;
+$desktop: 1024px;
+$wide:    1440px;
+
+// Spacing
+$s1:  0.25rem;
+$s2:  0.5rem;
+$s3:  0.75rem;
+$s4:  1rem;
+$s6:  1.5rem;
+$s8:  2rem;
+$s10: 2.5rem;
+$s12: 3rem;
+$s16: 4rem;
+$s24: 6rem;
+
+// Border Radius
+$radius-sm:   8px;
+$radius-md:   16px;
+$radius-lg:   24px;
+$radius-xl:   40px;
+$radius-full: 9999px;
+
+// Glass
+$glass-blur:   16px;
+$glass-border: 1px solid rgba(255, 255, 255, 0.2);
+
+// Transitions
+$transition-fast:   0.2s ease;
+$transition-normal: 0.4s ease;
+$transition-slow:   0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+// Z-Indexes
+$z-base:    1;
+$z-overlay: 10;
+$z-modal:   100;
+$z-nav:     1000;
+$z-cursor:  9999;

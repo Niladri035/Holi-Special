@@ -1,0 +1,332 @@
+// =============================================
+// Hero Section – RESPONSIVE Styles
+// =============================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.hero {
+  @include section-base;
+  @include flex-center;
+  flex-direction: column;
+  text-align: center;
+  background: linear-gradient(135deg, #ff2e93 0%, #ffd60a 25%, #06d6a0 50%, #00bfff 75%, #b14cf7 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding-top: 80px; // navbar offset
+
+  [data-theme='night'] & {
+    background: linear-gradient(135deg, #1a004d 0%, #050520 25%, #001a10 50%, #001030 75%, #1a001a 100%);
+    background-size: 400% 400%;
+  }
+
+  // ── Orbital rings ──
+  &__ring {
+    position: absolute;
+    border-radius: $radius-full;
+    border: 2px solid rgba(255,255,255,0.18);
+    pointer-events: none;
+
+    &--1 {
+      width: 500px; height: 500px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: spin 20s linear infinite;
+      border-color: rgba(255,255,255,0.12);
+
+      @include tablet { width: 340px; height: 340px; }
+      @include mobile { width: 240px; height: 240px; }
+    }
+    &--2 {
+      width: 700px; height: 700px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: spinRev 28s linear infinite;
+      border-color: rgba(255,255,255,0.08);
+
+      @include tablet { width: 480px; height: 480px; }
+      @include mobile { display: none; }
+    }
+    &--3 {
+      width: 950px; height: 950px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: spin 40s linear infinite;
+      border-color: rgba(255,255,255,0.05);
+
+      @include tablet { display: none; }
+    }
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      width: 12px; height: 12px;
+      border-radius: $radius-full;
+      background: white;
+      opacity: 0.8;
+    }
+    &--1::before { top: -6px; left: 50%; transform: translateX(-50%); background: $pink; }
+    &--1::after  { bottom: -6px; left: 50%; transform: translateX(-50%); background: $yellow; }
+    &--2::before { top: 50%; right: -6px; transform: translateY(-50%); background: $blue; }
+    &--2::after  { top: 50%; left: -6px; transform: translateY(-50%); background: $green; }
+  }
+
+  // ── Glow orbs ──
+  &__glow {
+    position: absolute;
+    border-radius: $radius-full;
+    filter: blur(80px);
+    pointer-events: none;
+    opacity: 0.5;
+
+    @include mobile { opacity: 0.3; }
+
+    &--1 { width: 400px; height: 400px; background: $pink;   top: 20%; left: 15%;  animation: blobFloat 8s ease-in-out infinite; @include mobile { width: 200px; height: 200px; left: -5%; } }
+    &--2 { width: 350px; height: 350px; background: $blue;   top: 30%; right: 10%; animation: blobFloat 11s ease-in-out infinite reverse; @include mobile { width: 180px; height: 180px; right: -5%; } }
+    &--3 { width: 300px; height: 300px; background: $yellow; bottom: 20%; left: 30%; animation: blobFloat 9s ease-in-out infinite 2s; @include mobile { display: none; } }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    width: 100%;
+    padding: 0 $s4;
+
+    @include mobile { padding: 0 $s3; }
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: $s2;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: $radius-full;
+    padding: $s2 $s4;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: $s4;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: borderGlow 4s ease-in-out infinite;
+
+    @include mobile {
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      padding: $s1 $s3;
+    }
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp(3rem, 12vw, 9.5rem);
+    line-height: 0.92;
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 0 6px 40px rgba(0,0,0,0.25), 0 2px 0 rgba(255,255,255,0.15);
+    margin-bottom: $s4;
+
+    @include mobile {
+      letter-spacing: 2px;
+      margin-bottom: $s3;
+    }
+
+    .line-2 {
+      display: block;
+      font-size: clamp(0.75rem, 2.5vw, 1.6rem);
+      font-family: $font-primary;
+      font-weight: 300;
+      letter-spacing: clamp(3px, 2vw, 10px);
+      opacity: 0.85;
+      margin-top: $s3;
+      text-shadow: none;
+    }
+  }
+
+  &__subtitle {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.88);
+    max-width: 580px;
+    margin: 0 auto $s6;
+    line-height: 1.8;
+    font-weight: 400;
+
+    @include mobile { margin-bottom: $s4; }
+  }
+
+  &__cta-group {
+    display: flex;
+    gap: $s3;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    @include mobile { gap: $s2; }
+  }
+
+  &__btn {
+    @include holi-button($pink, $yellow);
+    padding: $s3 $s6;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+
+    @include mobile {
+      padding: $s3 $s4;
+      font-size: 0.9rem;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.25));
+      border-radius: inherit;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -75%;
+      width: 50%; height: 200%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.6s;
+    }
+    &:hover::after { left: 125%; }
+
+    &--secondary {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: $radius-full;
+      color: white;
+      padding: $s3 $s6;
+      font-size: 1rem;
+      font-family: $font-primary;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all $transition-normal;
+      letter-spacing: 1px;
+
+      @include mobile {
+        padding: $s3 $s4;
+        font-size: 0.9rem;
+      }
+
+      &:hover {
+        background: rgba(255,255,255,0.28);
+        transform: scale(1.04) translateY(-3px);
+      }
+    }
+  }
+
+  &__stats {
+    display: flex;
+    gap: $s6;
+    justify-content: center;
+    margin-top: $s8;
+    flex-wrap: wrap;
+
+    @include mobile { gap: $s2; margin-top: $s6; }
+
+    .stat-pill {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: $radius-full;
+      padding: $s2 $s4;
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 600;
+
+      @include mobile { font-size: 0.75rem; padding: $s1 $s3; }
+
+      strong { font-size: 1rem; }
+    }
+  }
+
+  &__floats {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+
+    @include mobile { display: none; } // too cluttered on small screens
+  }
+
+  &__float-item {
+    position: absolute;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.5));
+    animation: float var(--dur, 5s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    --rot: var(--r, 0deg);
+  }
+
+  &__scroll-hint {
+    position: absolute;
+    bottom: $s6;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $s3;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    @include mobile { display: none; }
+
+    .mouse {
+      width: 22px; height: 36px;
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 11px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+
+      .wheel {
+        width: 4px; height: 8px;
+        background: rgba(255,255,255,0.8);
+        border-radius: $radius-full;
+        animation: scrollWheel 1.8s ease-in-out infinite;
+
+        @keyframes scrollWheel {
+          0%   { transform: translateY(0); opacity: 1; }
+          100% { transform: translateY(14px); opacity: 0; }
+        }
+      }
+    }
+  }
+}
+
+.live-ping {
+  display: inline-flex;
+  align-items: center;
+  gap: $s2;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.8);
+
+  &__dot {
+    position: relative;
+    width: 8px; height: 8px;
+
+    .inner { position: absolute; inset: 0; border-radius: $radius-full; background: $green; }
+    .ring  { position: absolute; inset: 0; border-radius: $radius-full; background: $green; animation: ping 1.5s ease-in-out infinite; }
+  }
+}
+
+.explosion-particle {
+  position: fixed;
+  border-radius: $radius-full;
+  pointer-events: none;
+  z-index: 9000;
+}

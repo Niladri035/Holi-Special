@@ -1,0 +1,631 @@
+// =============================================
+// All other sections – FULLY RESPONSIVE
+// =============================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ─── Splash Layer ───
+.splash-canvas {
+  @include fill;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: $z-overlay;
+}
+
+.splash-drop {
+  position: absolute;
+  border-radius: $radius-full;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0.88;
+  filter: blur(0.5px);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 25%;
+    border-radius: $radius-full;
+    background: rgba(255,255,255,0.4);
+  }
+}
+
+.splash-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 1100;
+  border-radius: $radius-full;
+  padding: 10px 16px;
+  border: none;
+  color: white;
+  font-weight: 700;
+  font-family: $font-primary;
+  cursor: pointer;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s;
+  backdrop-filter: blur(12px);
+
+  @include mobile { font-size: 0.72rem; padding: 8px 13px; bottom: 14px; right: 12px; }
+
+  &--on  { background: linear-gradient(135deg, $pink, $orange); box-shadow: 0 8px 30px rgba($pink,0.5); }
+  &--off { background: rgba(80,80,80,0.5); border: 1px solid rgba(255,255,255,0.15); }
+  &:hover { transform: scale(1.07) translateY(-2px); }
+}
+
+// ─── Navbar ───
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: $z-nav;
+  padding: $s3 $s8;
+  @include flex-between;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  transition: background $transition-normal, border-color $transition-normal;
+
+  @include tablet { padding: $s3 $s6; }
+  @include mobile { padding: $s3 $s4; }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $pink, $yellow, $green, $blue, $purple, $pink);
+    background-size: 300%;
+    animation: gradientShift 4s linear infinite;
+    opacity: 0.7;
+  }
+
+  [data-theme='night'] & {
+    background: rgba(8, 0, 18, 0.6);
+    border-bottom-color: rgba($purple, 0.2);
+  }
+
+  &__logo {
+    font-family: $font-display;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    letter-spacing: 2px;
+    @include gradient-text($pink, $blue);
+    text-decoration: none;
+    transition: letter-spacing 0.3s;
+    &:hover { letter-spacing: 4px; }
+  }
+
+  &__links {
+    display: flex;
+    gap: $s6;
+    list-style: none;
+
+    @include tablet { display: none; }
+
+    a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      transition: color $transition-fast;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -4px; left: 0;
+        width: 0; height: 2px;
+        background: linear-gradient($pink, $blue);
+        border-radius: $radius-full;
+        transition: width $transition-fast;
+      }
+      &:hover { color: white; &::after { width: 100%; } }
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $s3;
+  }
+
+  &__theme-toggle {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: $radius-full;
+    padding: $s2 $s4;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: $font-primary;
+    font-weight: 600;
+    transition: all $transition-fast;
+    @include flex-center;
+    gap: $s2;
+    color: white;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    @include mobile {
+      font-size: 0.75rem;
+      padding: $s1 $s3;
+    }
+
+    &:hover { background: rgba(255,255,255,0.28); transform: scale(1.05); border-color: rgba(255,255,255,0.6); }
+  }
+
+  // ── Hamburger button ──
+  &__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: $s2;
+    z-index: $z-nav + 10;
+
+    @include tablet { display: flex; }
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: white;
+      border-radius: $radius-full;
+      transition: all 0.3s;
+      transform-origin: center;
+    }
+
+    &.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    &.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    &.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    [data-theme='day'] & span,
+    &--dark span {
+      background: $day-text;
+    }
+  }
+
+  // ── Mobile menu drawer ──
+  &__mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10, 0, 20, 0.97);
+    backdrop-filter: blur(20px);
+    z-index: $z-nav - 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $s8;
+    padding: $s16 $s8;
+
+    @include tablet { display: flex; }
+
+    &.hidden { display: none !important; }
+
+    a {
+      font-family: $font-display;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      letter-spacing: 3px;
+      text-decoration: none;
+      color: white;
+      transition: color $transition-fast, letter-spacing 0.3s;
+
+      &:hover {
+        @include gradient-text($pink, $yellow);
+        letter-spacing: 5px;
+      }
+    }
+
+    // theme toggle inside mobile menu
+    .navbar__theme-toggle {
+      margin-top: $s6;
+      font-size: 1rem;
+      padding: $s3 $s8;
+    }
+  }
+
+  // ── Scrolled state ──
+  &--scrolled {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+
+    [data-theme='night'] & {
+      background: rgba(8, 0, 22, 0.95) !important;
+      border-bottom-color: rgba($purple, 0.25) !important;
+      box-shadow: 0 4px 30px rgba($purple, 0.15);
+    }
+
+    .navbar__links a {
+      color: $day-text;
+      &:hover { color: $pink; }
+      [data-theme='night'] & { color: rgba(255, 255, 255, 0.85); &:hover { color: $pink; } }
+    }
+
+    .navbar__hamburger span { background: $day-text; }
+
+    .navbar__theme-toggle {
+      background: rgba($pink, 0.1);
+      border-color: rgba($pink, 0.35);
+      color: $day-text;
+      &:hover { background: rgba($pink, 0.18); border-color: $pink; }
+      [data-theme='night'] & { background: rgba($purple, 0.15); border-color: rgba($purple, 0.4); color: $night-text; }
+    }
+  }
+}
+
+// ─── Story Section ───
+.story {
+  @include section-base;
+  background: linear-gradient(160deg, #fff8ec, #fef0ff, #ecfffe);
+  position: relative;
+  padding-top: $s16;
+
+  [data-theme='night'] & { background: linear-gradient(160deg, #0a0014, #030310, #001410); }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $s10;
+    position: relative;
+    z-index: 2;
+
+    @include mobile { margin-bottom: $s8; }
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: $s2;
+    background: linear-gradient(135deg, rgba($orange,0.15), rgba($pink,0.15));
+    border: 1px solid rgba($pink, 0.3);
+    @include gradient-text($orange, $pink);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    padding: $s2 $s4;
+    border-radius: $radius-full;
+    margin-bottom: $s4;
+    backdrop-filter: blur(8px);
+
+    @include mobile { font-size: 0.7rem; letter-spacing: 2px; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $s6;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    @include tablet { grid-template-columns: 1fr; max-width: 540px; }
+    @include mobile { gap: $s4; }
+  }
+
+  &__card {
+    @include glass(0.55);
+    padding: $s8 $s6;
+    text-align: center;
+    transition: transform $transition-normal, box-shadow $transition-normal;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+
+    @include mobile { padding: $s6 $s4; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--c1, $pink), var(--c2, $yellow));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity $transition-normal;
+    }
+
+    &:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 70px var(--shadow); &::before { opacity: 1; } }
+
+    @include tablet { &:hover { transform: translateY(-4px); } }
+
+    [data-theme='night'] & { @include glass-dark(0.45); }
+
+    .icon { font-size: clamp(3rem, 6vw, 4.5rem); margin-bottom: $s4; display: block; filter: drop-shadow(0 0 16px currentColor); }
+    h3    { font-family: $font-display; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: 1px; margin-bottom: $s3; line-height: 1; }
+    p     { line-height: 1.82; color: var(--text); opacity: 0.78; font-size: clamp(0.85rem, 2vw, 0.93rem); }
+  }
+
+  &__blob {
+    position: absolute;
+    border-radius: $radius-full;
+    filter: blur(70px);
+    opacity: 0.2;
+    pointer-events: none;
+    animation: blobFloat var(--dur, 6s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+
+    @include mobile { opacity: 0.1; }
+    [data-theme='night'] & { opacity: 0.12; }
+  }
+}
+
+// ─── Wish Generator ───
+.wish {
+  @include section-base;
+  @include flex-center;
+  flex-direction: column;
+  background: linear-gradient(145deg, #fff0fb, #f5feff, #fffbf0);
+  position: relative;
+  overflow: hidden;
+  padding-top: $s16;
+
+  [data-theme='night'] & { background: linear-gradient(145deg, #12001e, #001218, #100a00); }
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: $radius-full;
+    background: radial-gradient(circle, rgba($pink, 0.12), transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+
+    @include mobile { display: none; }
+  }
+
+  &__header { text-align: center; margin-bottom: $s6; position: relative; z-index: 2; }
+
+  &__form {
+    display: flex;
+    gap: $s3;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: $s6;
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+    padding: 0 $s4;
+
+    @include mobile { flex-direction: column; align-items: stretch; gap: $s2; }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 180px;
+    padding: $s3 $s4;
+    border: 2px solid rgba($pink, 0.25);
+    border-radius: $radius-full;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(14px);
+    font-family: $font-primary;
+    font-size: 1rem;
+    color: $day-text;
+    outline: none;
+    transition: border-color $transition-fast, box-shadow $transition-fast, transform $transition-fast;
+
+    @include mobile { padding: $s3 $s4; font-size: 0.95rem; }
+
+    &:focus { border-color: $pink; box-shadow: 0 0 0 4px rgba($pink, 0.12); transform: scale(1.01); }
+    [data-theme='night'] & { background: rgba(20,0,40,0.55); border-color: rgba($purple,0.35); color: $night-text; &:focus { border-color: $purple; box-shadow: 0 0 0 4px rgba($purple,0.18); } }
+  }
+
+  &__btn {
+    @include holi-button($pink, $orange);
+    padding: $s3 $s6;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+
+    @include mobile { width: 100%; padding: $s4; font-size: 1rem; }
+
+    &::after { content: ''; position: absolute; top: -50%; left: -75%; width: 50%; height: 200%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.3), transparent); transform: skewX(-20deg); transition: left 0.5s; }
+    &:hover::after { left: 125%; }
+  }
+
+  &__card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(255,255,255,0.65));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: $s8 $s10;
+    text-align: center;
+    max-width: 520px;
+    width: calc(100% - 2rem);
+    border-radius: 28px;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+
+    @include mobile { padding: $s6 $s4; border-radius: $radius-lg; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, $pink, $yellow, $green, $blue, $purple, $pink);
+      background-size: 300%;
+      animation: gradientShift 4s linear infinite;
+      z-index: -1;
+    }
+
+    [data-theme='night'] & { background: linear-gradient(135deg, rgba(20,0,50,0.9), rgba(0,10,30,0.85)); }
+
+    &-deco { position: absolute; font-size: 8rem; opacity: 0.06; pointer-events: none; &:nth-child(1) { top:-20px; left:-20px; } &:nth-child(2) { bottom:-20px; right:-20px; transform: rotate(180deg); } @include mobile { font-size: 5rem; } }
+    &-emoji { font-size: clamp(2rem,5vw,3.5rem); margin-bottom: $s3; display: block; filter: drop-shadow(0 0 20px rgba($pink,0.7)); animation: float 3s ease-in-out infinite; }
+    &-greeting { font-family: $font-display; font-size: clamp(1.5rem, 5vw, 2.8rem); letter-spacing: 2px; margin-bottom: $s2; }
+    &-sub { color: var(--text); opacity: 0.7; font-size: clamp(0.82rem,2vw,0.95rem); margin-bottom: $s6; line-height: 1.6; }
+    &-download { @include holi-button($green, $blue); padding: $s3 $s6; font-size: 0.9rem; @include mobile { width: 100%; font-size: 0.95rem; } }
+  }
+}
+
+// ─── Mini Game ───
+.game {
+  @include section-base;
+  @include flex-center;
+  flex-direction: column;
+  background: linear-gradient(180deg, #e0f0ff, #f5e8ff, #e0fff5);
+  padding-top: $s16;
+
+  [data-theme='night'] & { background: linear-gradient(180deg, #000a1a, #0d0018, #001510); }
+
+  &__header { text-align: center; margin-bottom: $s6; }
+
+  &__meta {
+    display: flex;
+    gap: $s6;
+    justify-content: center;
+    margin-bottom: $s6;
+    flex-wrap: wrap;
+
+    @include mobile { gap: $s3; }
+  }
+
+  .stat {
+    @include glass(0.55);
+    padding: $s3 $s6;
+    border-radius: $radius-lg;
+    text-align: center;
+    min-width: 110px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: transform $transition-fast;
+
+    @include mobile { min-width: 90px; padding: $s2 $s4; }
+
+    [data-theme='night'] & { @include glass-dark; }
+    &:hover { transform: scale(1.04); }
+    &__label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.55; }
+    &__value { font-family: $font-display; font-size: 2.5rem; @include gradient-text($pink, $yellow); line-height: 1; @include mobile { font-size: 2rem; } }
+  }
+
+  &__canvas-wrap {
+    border-radius: $radius-xl;
+    overflow: hidden;
+    border: 2px solid rgba($pink,0.35);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 30px 80px rgba($pink,0.25), inset 0 0 50px rgba($blue,0.08);
+    animation: borderGlow 5s ease-in-out infinite;
+    width: 100%;
+    max-width: 600px;
+
+    [data-theme='night'] & { border-color: rgba($purple, 0.5); box-shadow: 0 0 80px rgba($purple, 0.35); }
+
+    canvas { display: block; width: 100% !important; height: auto !important; border-radius: $radius-lg; }
+  }
+
+  // Mobile D-pad controls
+  &__dpad {
+    display: none;
+    margin-top: $s6;
+    gap: $s3;
+    justify-content: center;
+
+    @include tablet { display: flex; }
+
+    button {
+      @include holi-button($blue, $purple);
+      width: 64px; height: 64px;
+      font-size: 1.4rem;
+      border-radius: $radius-lg;
+      @include flex-center;
+      padding: 0;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  }
+
+  &__controls { margin-top: $s6; display: flex; gap: $s4; justify-content: center; flex-wrap: wrap; }
+
+  &__btn {
+    position: relative;
+    overflow: hidden;
+    @include holi-button($blue, $purple);
+    padding: $s3 $s6;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+
+    &--start { @include holi-button($green, $yellow); }
+    &::after { content: ''; position: absolute; top: -50%; left: -75%; width: 50%; height: 200%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.3), transparent); transform: skewX(-20deg); transition: left 0.5s; }
+    &:hover::after { left: 125%; }
+  }
+
+  &__hint {
+    margin-top: $s4;
+    text-align: center;
+    opacity: 0.5;
+    font-size: 0.83rem;
+    letter-spacing: 0.5px;
+
+    @include tablet { display: none; } // replaced by d-pad on mobile
+  }
+}
+
+// ─── Footer ───
+.footer {
+  padding: $s12 $s8;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(135deg, #0d0028, #041020, #021408);
+
+  @include tablet { padding: $s10 $s6; }
+  @include mobile { padding: $s8 $s4; }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba($pink,0.12), transparent),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba($blue,0.1), transparent),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba($purple,0.08), transparent);
+    pointer-events: none;
+  }
+
+  &__wave {
+    position: absolute;
+    top: -2px; left: 0; right: 0;
+    height: 60px;
+
+    @include mobile { height: 40px; }
+
+    svg { width: 100%; height: 100%; }
+  }
+
+  &__inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  &__logo { font-family: $font-display; font-size: clamp(2rem, 6vw, 4rem); letter-spacing: 4px; @include gradient-text($pink, $yellow); margin-bottom: $s2; display: block; }
+  &__tagline { color: rgba(255,255,255,0.45); font-size: 0.82rem; letter-spacing: 2px; margin-bottom: $s6; text-transform: uppercase; @include mobile { font-size: 0.72rem; letter-spacing: 1px; } }
+
+  &__colors { display: flex; gap: $s3; justify-content: center; margin-bottom: $s6; flex-wrap: wrap; }
+
+  &__color-dot {
+    width: 14px; height: 14px;
+    border-radius: $radius-full;
+    animation: pulse 2.4s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+    cursor: pointer;
+    transition: transform 0.2s;
+    &:hover { transform: scale(1.6); }
+  }
+
+  &__links {
+    display: flex;
+    gap: $s4;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: $s6;
+
+    @include mobile { gap: $s3; }
+
+    a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.85rem; transition: color $transition-fast; &:hover { color: $pink; } }
+  }
+
+  &__copy { color: rgba(255,255,255,0.25); font-size: 0.75rem; letter-spacing: 0.5px; }
+}
